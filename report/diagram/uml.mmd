@@ -1,0 +1,65 @@
+classDiagram
+    class Request {
+        <<Interface>>
+        +getAttributes() WeaponAttributes
+        +satisfies(Weapon) boolean
+        +getState() RequestState
+        +setComplete(Weapon) void
+        +getFameModifier() int
+    }
+    class Requester {
+        <<Interface>>
+        +getName() String
+    }
+    class Weapon {
+        <<Interface>>
+        +getAttributes() WeaponAttributes
+        +getGrade() Grade
+    }
+    class Material {
+        <<Interface>>
+    }
+    class WeaponType {
+        <<Interface>>
+    }
+    class Decoration {
+        <<Interface>>
+    }
+    class Grade {
+        <<Enumeration>>
+        S
+        A
+        B
+        C
+        D
+        F
+    }
+    class RequestState {
+        <<Enumeration>>
+        PENDING
+        ACCEPTED
+        REJECTED
+        COMPLETED
+    }
+    class Player {
+        +getInventory() List<Weapon>
+        +getActiveRequests() List<Request>
+        +getRequestHistory() List<Request>
+        +getFame() int
+        +setFame() void
+    }
+    class WeaponAttributes {
+        +getMaterial() Material
+        +getWeaponType() WeaponType
+        +getDecoration() Decoration
+    }
+    Request *-- Requester
+    Request *-- WeaponAttributes
+    Request -- RequestState
+    Weapon *-- WeaponAttributes
+    Weapon -- Grade
+    Player -- Weapon
+    Player -- Request
+    WeaponAttributes *-- Material
+    WeaponAttributes *-- WeaponType
+    WeaponAttributes *-- Decoration
