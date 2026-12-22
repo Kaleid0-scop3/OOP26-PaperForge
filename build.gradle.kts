@@ -62,7 +62,7 @@ dependencies {
 
 application {
     // Define the main class for the application.
-    mainClass.set("it.unibo.fantasyforge.FantasyForge")
+    mainClass.set("it.unibo.paperforge.PaperForge")
 }
 
 tasks.withType<Test>().configureEach {

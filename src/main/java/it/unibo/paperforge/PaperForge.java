@@ -1,10 +1,10 @@
-package it.unibo.fantasyforge;
+package it.unibo.paperforge;
 
 /**
  * Main game class.
  */
-public final class FantasyForge {
-    private FantasyForge() { }
+public final class PaperForge {
+    private PaperForge() { }
 
     /**
      * Application entrypoint.
