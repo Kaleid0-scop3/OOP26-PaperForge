@@ -27,24 +27,24 @@ classDiagram
     }
     class Grade {
         <<Enumeration>>
-        S
-        A
-        B
-        C
-        D
-        F
+        +S
+        +A
+        +B
+        +C
+        +D
+        +F
     }
     class RequestState {
         <<Enumeration>>
-        PENDING
-        ACCEPTED
-        REJECTED
-        COMPLETED
+        +PENDING
+        +ACCEPTED
+        +REJECTED
+        +COMPLETED
     }
     class Player {
-        +getInventory() List<Weapon>
-        +getActiveRequests() List<Request>
-        +getRequestHistory() List<Request>
+        +getInventory() List~Weapon~
+        +getActiveRequests() List~Request~
+        +getRequestHistory() List~Request~
         +getFame() int
         +setFame() void
     }
