@@ -42,6 +42,7 @@ classDiagram
         +COMPLETED
     }
     class Player {
+        <<Interface>>
         +getInventory() List~Weapon~
         +getActiveRequests() List~Request~
         +getRequestHistory() List~Request~
@@ -49,6 +50,7 @@ classDiagram
         +setFame() void
     }
     class WeaponAttributes {
+        <<Interface>>
         +getMaterial() Material
         +getWeaponType() WeaponType
         +getDecoration() Decoration
