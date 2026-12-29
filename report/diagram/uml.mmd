@@ -2,10 +2,13 @@ classDiagram
     class Request {
         <<Interface>>
         +getAttributes() WeaponAttributes
-        +satisfies(Weapon) boolean
-        +getState() RequestState
-        +setComplete(Weapon) void
         +getFameModifier() int
+        +getRequester() Requester
+        +getState() RequestState
+        +complete(Weapon)
+        +accept()
+        +reject()
+        +satisfies(Weapon, Request)$ boolean
     }
     class Requester {
         <<Interface>>
@@ -32,7 +35,9 @@ classDiagram
         +B
         +C
         +D
+
         +F
+        +getFameModifier() int
     }
     class RequestState {
         <<Enumeration>>
@@ -47,7 +52,7 @@ classDiagram
         +getActiveRequests() List~Request~
         +getRequestHistory() List~Request~
         +getFame() int
-        +setFame() void
+        +setFame()
     }
     class WeaponAttributes {
         <<Interface>>
@@ -55,9 +60,21 @@ classDiagram
         +getWeaponType() WeaponType
         +getDecoration() Decoration
     }
+    class Game {
+        +getMinigames() List~Minigame~
+        +getWeaponAttributes() WeaponAttributes
+        +getWeapon() Weapon
+    }
+    class Minigame {
+        +getPrecision() int
+    }
+    Game *-- Minigame
+    Game -- Weapon
+    Game *-- WeaponAttributes
     Request *-- Requester
     Request *-- WeaponAttributes
     Request -- RequestState
+    Request -- Weapon
     Weapon *-- WeaponAttributes
     Weapon -- Grade
     Player -- Weapon
