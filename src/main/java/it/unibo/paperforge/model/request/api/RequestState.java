@@ -1,4 +1,4 @@
-package it.unibo.paperforge.api.requests;
+package it.unibo.paperforge.model.request.api;
 
 /**
  * Enumerator representing the possible states of a request.
