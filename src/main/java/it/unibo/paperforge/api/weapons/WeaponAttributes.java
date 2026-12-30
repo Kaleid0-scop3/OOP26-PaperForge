@@ -15,6 +15,7 @@ import java.io.Serializable;
  * @see it.unibo.paperforge.api.weapons.types.WeaponType
  * @see it.unibo.paperforge.api.weapons.decorations.Decoration
  */
+// TODO: override Object.equals()
 public interface WeaponAttributes
     extends Serializable {
     
