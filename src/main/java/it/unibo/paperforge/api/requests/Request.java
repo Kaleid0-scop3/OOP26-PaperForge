@@ -16,9 +16,20 @@ import java.io.Serializable;
  * @see it.unibo.paperforge.api.weapons.WeaponAttributes
  * @see it.unibo.paperforge.api.requests.RequestState
  */
-public interface Request
-    extends Serializable {
+public interface Request extends Serializable {
     
+    /**
+     * Checks wether the specified item satisfies the specified request for completion.
+     *
+     * @param request the request to run the check on.
+     * @param forgedItem the player's delivered item.
+     *
+     * @return true if the delivered item satisfies the request, otherwise false.
+     */
+    static boolean satisfies(Request request, Weapon forgedItem) {
+        return forgedItem.getAttributes().equals(request.getAttributes());
+    }
+
     /**
      * Get method, returns the {@link it.unibo.paperforge.api.weapons.WeaponAttributes attributes} of the requested {@link it.unibo.paperforge.api.weapons.Weapon weapon}.
      *
@@ -34,6 +45,13 @@ public interface Request
     int getFameModifier();
 
     /**
+     * Get method, returns this request's {@link it.unibo.paperforge.api.requests.Requester requester}.
+     *
+     * @return the request's requester.
+     */
+    Requester getRequester();
+
+    /**
      * Get method, returns this {@link it.unibo.paperforge.api.requests.RequestState request's state}.
      *
      * @return the state of the request.
@@ -41,18 +59,19 @@ public interface Request
     RequestState getState();
 
     /**
-     * Set method for the request's state.
+     * Sets the request's state to {@link it.unibo.paperforge.api.requests.RequestState#COMPLETED completed} and lists it in the {@link it.unibo.paperforge.api.players.Player player}'s requests history.
      *
      * @param forgedItem the player's delivered item.
      */
-    void setComplete(Weapon forgedItem);
+    void complete(Weapon forgedItem);
 
     /**
-     * Checks wether the {@link it.unibo.paperforge.api.players.Player player}'s delivered item satisfies this request for completion.
-     *
-     * @param forgedItem the player's delivered item.
-     *
-     * @return true if the delivered item satisfies the request, otherwise false.
+     * Sets the request's state to {@link it.unibo.paperforge.api.requests.RequestState#ACCEPTED accepted} and lists it in the {@link it.unibo.paperforge.api.players.Player player}'s active requests.
      */
-    boolean satisfies(Weapon forgedItem);
+    void accept();
+
+    /**
+     * Sets the request's state to {@link it.unibo.paperforge.api.requests.RequestState#REJECTED rejected}.
+     */
+    void reject();
 }

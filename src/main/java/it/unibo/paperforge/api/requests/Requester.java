@@ -7,8 +7,7 @@ import java.io.Serializable;
  *
  *   A client must be able to issue a request to the {@link it.unibo.paperforge.api.players.Player controllable player}.
  */
-public interface Requester
-    extends Serializable {
+public interface Requester extends Serializable {
 
     /**
      * Get method, returns the client's name.
