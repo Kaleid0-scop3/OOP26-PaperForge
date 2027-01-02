@@ -1,4 +1,4 @@
-package it.unibo.paperforge.impl.requests;
+package it.unibo.paperforge.model.request.impl;
 
 import it.unibo.paperforge.api.requests.Requester;
 

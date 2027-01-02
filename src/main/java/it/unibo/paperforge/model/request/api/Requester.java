@@ -1,11 +1,11 @@
-package it.unibo.paperforge.api.requests;
+package it.unibo.paperforge.model.request.api;
 
 import java.io.Serializable;
 
 /**
  * Interface that represents a client.
  *
- *   A client must be able to issue a request to the {@link it.unibo.paperforge.api.players.Player controllable player}.
+ *   A client must be able to issue a request to the {@link it.unibo.paperforge.model.player.api.Player controllable player}.
  */
 public interface Requester extends Serializable {
 

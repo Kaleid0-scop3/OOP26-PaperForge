@@ -1,7 +1,7 @@
-package it.unibo.paperforge.api.players;
+package it.unibo.paperforge.model.player.api;
 
-import it.unibo.paperforge.api.weapons.Weapon;
-import it.unibo.paperforge.api.requests.Request;
+import it.unibo.paperforge.model.weapon.api.Weapon;
+import it.unibo.paperforge.model.request.api.Request;
 
 import java.io.Serializable;
 import java.util.List;
@@ -11,21 +11,21 @@ import java.util.List;
  *
  *   A controllable player must be able to access its inventory and active missions, and must be able to view its reputation through fame among clients.
  *
- * @see it.unibo.paperforge.api.weapons.Weapon
- * @see it.unibo.paperforge.api.requests.Request
+ * @see it.unibo.paperforge.model.weapon.api.Weapon
+ * @see it.unibo.paperforge.model.request.api.Request
  */
 public interface Player
     extends Serializable {
 
     /**
-     * Get method, returns the player's inventory as a {@link java.util.List list} of {@link it.unibo.paperforge.api.weapons.Weapon weapons}.
+     * Get method, returns the player's inventory as a {@link java.util.List list} of {@link it.unibo.paperforge.model.weapon.api.Weapon weapons}.
      *
      * @return the list of existent weapons.
      */
     List<Weapon> getInventory();
 
     /**
-     * Get method, returns the player's active requests as a {@link java.util.List list} of {@link it.unibo.paperforge.api.requests.Request requests}.
+     * Get method, returns the player's active requests as a {@link java.util.List list} of {@link it.unibo.paperforge.model.request.api.Request requests}.
      *
      * @return the list of currently active requests.
      */
@@ -34,7 +34,7 @@ public interface Player
     //TODO getIssuedRequests()
 
     /**
-     * Get method, returns the player's request histoty as a {@link java.util.List list} of {@link it.unibo.paperforge.api.requests.Request requests}.
+     * Get method, returns the player's request histoty as a {@link java.util.List list} of {@link it.unibo.paperforge.model.request.api.Request requests}.
      *
      * @return the list of completed requests.
      */

@@ -1,7 +1,7 @@
-package it.unibo.paperforge.api.weapons;
+package it.unibo.paperforge.model.weapon.api;
 
 /**
- * Enumerator representing a {@link it.unibo.paperforge.api.weapons.Weapon forged weapon}'s grade.
+ * Enumerator representing a {@link it.unibo.paperforge.model.weapon.api.Weapon forged weapon}'s grade.
  */
 public enum Grade {
 

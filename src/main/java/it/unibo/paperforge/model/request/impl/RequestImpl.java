@@ -1,15 +1,15 @@
-package it.unibo.paperforge.impl.requests;
+package it.unibo.paperforge.model.request.impl;
 
-import it.unibo.paperforge.api.requests.Request;
-import it.unibo.paperforge.api.requests.RequestState;
-import it.unibo.paperforge.api.weapons.Weapon;
-import it.unibo.paperforge.api.weapons.WeaponAttributes;
-import it.unibo.paperforge.impl.weapons.WeaponAttributesImpl;
+import it.unibo.paperforge.model.request.api.Request;
+import it.unibo.paperforge.model.request.api.RequestState;
+import it.unibo.paperforge.model.weapon.api.Weapon;
+import it.unibo.paperforge.model.weapon.api.WeaponAttributes;
+import it.unibo.paperforge.model.weapon.impl.WeaponAttributesImpl;
 
 /**
- * Implementation for the {@link it.unibo.paperforge.api.requests.Request Request} interface.
+ * Implementation for the {@link it.unibo.paperforge.model.request.api.Request Request} interface.
  *
- * @see it.unibo.paperforge.api.requests.Request
+ * @see it.unibo.paperforge.model.request.api.Request
  */
 public class RequestImpl implements Request {
     
@@ -21,6 +21,9 @@ public class RequestImpl implements Request {
     private RequestState state;
     private Requester requester;
 
+    /**
+     * Constructor for {@link it.unibo.paperforge.
+     */
     public RequestImpl() {
         this.buildAttributes();
     }
